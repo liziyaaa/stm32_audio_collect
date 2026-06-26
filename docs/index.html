@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>STM32 Audio Collect</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">STM32F030 ADC + UART DMA</p>
+          <h1>STM32 Audio Collect</h1>
+        </div>
+        <div class="status-pill" id="connectionStatus">未连接</div>
+      </header>
+
+      <section class="toolbar" aria-label="采集控制">
+        <label>
+          <span>波特率</span>
+          <select id="baudRate">
+            <option value="115200">115200</option>
+            <option value="230400" selected>230400</option>
+            <option value="460800">460800</option>
+          </select>
+        </label>
+        <label>
+          <span>采样率</span>
+          <select id="sampleRate">
+            <option value="4000" selected>4000 Hz</option>
+            <option value="8000">8000 Hz</option>
+            <option value="16000">16000 Hz</option>
+            <option value="32000">32000 Hz</option>
+            <option value="44100">44100 Hz</option>
+            <option value="48000">48000 Hz</option>
+          </select>
+        </label>
+        <label>
+          <span>FFT 点数</span>
+          <select id="fftSize">
+            <option value="1024" selected>1024</option>
+            <option value="2048">2048</option>
+            <option value="4096">4096</option>
+            <option value="8192">8192</option>
+          </select>
+        </label>
+        <button class="primary" id="connectButton" type="button">连接</button>
+        <button id="fftButton" type="button" disabled>测频</button>
+        <button id="saveButton" type="button" disabled>保存 WAV</button>
+        <button id="playButton" type="button" disabled>播放</button>
+        <button id="clearButton" type="button" disabled>清空</button>
+      </section>
+
+      <section class="metrics" aria-label="采集状态">
+        <div>
+          <span>样本数</span>
+          <strong id="sampleCount">0</strong>
+        </div>
+        <div>
+          <span>峰峰值</span>
+          <strong id="vppValue">-- V</strong>
+        </div>
+        <div>
+          <span>主频</span>
+          <strong id="mainFrequency">-- Hz</strong>
+        </div>
+        <div>
+          <span>接收速率</span>
+          <strong id="receiveRate">-- Sa/s</strong>
+        </div>
+      </section>
+
+      <section class="visuals">
+        <div class="panel waveform-panel">
+          <div class="panel-title">
+            <h2>电压波形</h2>
+            <span>0 - 3.3 V</span>
+          </div>
+          <canvas id="waveformCanvas" width="1280" height="520"></canvas>
+        </div>
+        <div class="panel spectrum-panel">
+          <div class="panel-title">
+            <h2>频谱</h2>
+            <span id="spectrumRange">等待测频</span>
+          </div>
+          <canvas id="spectrumCanvas" width="1280" height="340"></canvas>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span id="statusText">等待浏览器串口授权</span>
+      </footer>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

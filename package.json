@@ -1,0 +1,8 @@
+{
+  "name": "stm32-audio-collect",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "serve:docs": "node scripts/serve-docs.js"
+  }
+}

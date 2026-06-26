@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keil MDK user and build outputs
+*.uvguix.*
+*.o
+*.d
+*.crf
+*.axf
+*.map
+*.lst
+*.lnp
+*.dep
+*.htm
+*.build_log.htm
+*.hex
+*.bin
+firmware/**/MDK-ARM/*/Listings/
+firmware/**/MDK-ARM/*/Objects/
+firmware/**/MDK-ARM/STM32F030C6T6/
+
+# Local logs
+*.log

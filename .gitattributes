@@ -1,0 +1,4 @@
+* text=auto
+
+firmware/**/Drivers/** linguist-vendored
+firmware/**/MDK-ARM/RTE/** linguist-vendored
